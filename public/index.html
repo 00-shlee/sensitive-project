@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment — AI 감성 분석 서비스</title>
+    
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="사용자가 입력한 텍스트를 AI가 분석하여 긍정, 부정, 중립 감성을 판별해주는 서비스입니다.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Grain Texture Filter -->
+    <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="grain">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.65"
+            numOctaves="3"
+            stitchTiles="stitch"
+            result="noise"/>
+          <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+          <feBlend in="SourceGraphic" in2="grayNoise" mode="overlay" result="blend"/>
+          <feComposite in="blend" in2="SourceGraphic" operator="in"/>
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="bg-texture"></div>
+
+    <main class="card">
+        <header class="header">
+            <div class="logo">◈ SENTIMENT</div>
+            <nav class="nav">
+                <a href="#">ANALYZE</a>
+                <a href="#">ABOUT</a>
+                <a href="#">CONTACT</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-slogan">
+                    WE ANALYZE THE EMOTION<br>
+                    BEHIND YOUR WORDS.
+                </h1>
+                
+                <div class="blob-container">
+                    <svg class="blob-hero" viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+                        <path class="blob-shape" d="M250,100 C320,80 400,120 420,200 C440,280 400,360 320,380 C250,400 180,380 140,320 C100,260 110,180 160,130 C190,110 220,115 250,100Z"/>
+                        <ellipse class="blob-satellite blob-satellite-1" cx="380" cy="120" rx="28" ry="20"/>
+                        <ellipse class="blob-satellite blob-satellite-2" cx="120" cy="80" rx="18" ry="14"/>
+                    </svg>
+                </div>
+
+                <div class="scroll-hint">SCROLL DOWN</div>
+            </div>
+        </section>
+
+        <section class="input-section">
+            <div class="input-group">
+                <label for="text-input" class="input-label">YOUR TEXT</label>
+                <div class="textarea-wrapper">
+                    <textarea id="text-input" maxlength="1000" placeholder="분석하고 싶은 내용을 입력해 주세요..."></textarea>
+                    <span class="char-count">0 / 1000</span>
+                </div>
+            </div>
+            <button id="analyze-btn" class="btn-analyze" disabled aria-label="감성 분석 시작">
+                ANALYZE
+            </button>
+        </section>
+
+        <section class="result-section" id="result-section" aria-live="polite">
+            <!-- Content will be injected by app.js -->
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
